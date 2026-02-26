@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+ <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        input,
+        select {
+            padding: 5px;
+            margin: 5px 0;
+            width: 200px;
+        }
+
+        button {
+            padding: 6px 15px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+
+        ul {
+            margin-top: 20px;
+        }
+
+        li {
+            background-color: white;
+            padding: 8px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+        }
+    </style>
+
+<body>
+    <h2>Employee Form</h2>
+
+    Name: <input type="text" id="name"><br>
+
+    Age: <input type="number" id="age"><br>
+
+    Designation: <select id="designation">
+        <option value="Developer">Developer</option>
+        <option value="Designer">Designer</option>
+        <option value="Manager">Manager</option>
+        <option value="Tester">Tester</option>
+    </select><br><br>
+
+    <button onclick="addEmployee()">Submit</button>
+
+    <ul id="employeeList"></ul>
+
+    <script>
+        function addEmployee() {
+            let name = document.getElementById("name").value;
+            let age = document.getElementById("age").value;
+            let designation = document.getElementById("designation").value;
+
+            let li = document.createElement("li");
+            li.textContent = "Name: " + name + ", Age: " + age + ", Designation: " + designation;
+
+            document.getElementById("employeeList").appendChild(li);
+
+            document.getElementById("name").value = "";
+            document.getElementById("age").value = "";
+        }
+    </script>
+
+</body>
+
+</html>
